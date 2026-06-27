@@ -2,7 +2,7 @@ class WizCli < Formula
   desc "MediaWiz developer CLI — manage products, branches, builds, and deployments"
   homepage "https://github.com/mediawiz/wiz-cli"
   url "https://github.com/Mediawiz-LLC/wiz-cli/archive/refs/tags/v0.2.0.tar.gz"
-  sha256 "8e0690841124df629e9674f2fc61d5d913339c272d491621138756b5dce54ce7"
+  sha256 "a3a9eb59a843757dac459e52f6d7d31bd23d3c3a4159b84f98d2cacdb3bdbc59"
   license "UNLICENSED"
 
   depends_on "node"
@@ -20,6 +20,6 @@ class WizCli < Formula
   end
 
   test do
-    assert_match "0.1.0", shell_output("#{bin}/wiz --version")
+    assert_match "0.2.0", shell_output("#{bin}/wiz --version")
   end
 end
