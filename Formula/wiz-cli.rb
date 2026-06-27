@@ -6,10 +6,11 @@ class WizCli < Formula
   license "UNLICENSED"
 
   depends_on "node"
+  depends_on "yarn"
   depends_on "gh"
 
   def install
-    system "npm", "install", "--production", "--ignore-scripts"
+    system "yarn", "install", "--production", "--frozen-lockfile"
     libexec.install Dir["*"]
     (bin/"wiz").write <<~SH
       #!/bin/sh
