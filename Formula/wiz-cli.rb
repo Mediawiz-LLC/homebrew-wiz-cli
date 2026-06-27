@@ -10,7 +10,11 @@ class WizCli < Formula
 
   def install
     system "npm", "install", "--production", "--ignore-scripts"
-    bin.install "bin/wiz.js" => "wiz"
+    libexec.install Dir["*"]
+    (bin/"wiz").write <<~SH
+      #!/bin/sh
+      exec "#{Formula["node"].opt_bin}/node" "#{libexec}/bin/wiz.js" "$@"
+    SH
     chmod 0755, bin/"wiz"
   end
 
