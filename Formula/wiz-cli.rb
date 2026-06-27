@@ -1,8 +1,8 @@
 class WizCli < Formula
   desc "MediaWiz developer CLI — manage products, branches, builds, and deployments"
   homepage "https://github.com/mediawiz/wiz-cli"
-  url "https://github.com/Mediawiz-LLC/wiz-cli/archive/refs/tags/v0.1.0.tar.gz"
-  sha256 "262e7d41c4cb3ef64ee8125b1c5bc7693d34119d97092faac5aa3b55dce30c12"
+  url "https://github.com/Mediawiz-LLC/wiz-cli/archive/refs/tags/v0.2.0.tar.gz"
+  sha256 "8e0690841124df629e9674f2fc61d5d913339c272d491621138756b5dce54ce7"
   license "UNLICENSED"
 
   depends_on "node"
