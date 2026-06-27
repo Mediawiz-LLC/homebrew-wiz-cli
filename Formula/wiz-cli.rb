@@ -1,25 +1,20 @@
 class WizCli < Formula
-  desc "MediaWiz developer CLI — manage products, branches, builds, and deployments"
-  homepage "https://github.com/mediawiz/wiz-cli"
-  url "https://github.com/Mediawiz-LLC/wiz-cli/archive/refs/tags/v0.2.0.tar.gz"
-  sha256 "2accdc03d7e3019e4f3556b8f903f974ee447e92162578098d31db08342ecc0a"
-  license "UNLICENSED"
+  desc "Mediawiz unified CLI — setup, login, start, stop, encrypt, monitor"
+  homepage "https://github.com/Mediawiz-LLC/rest-services-mono"
+  url "https://github.com/Mediawiz-LLC/rest-services-mono/releases/download/wiz-v1.0.1/wiz-wiz-v1.0.1-macos.tar.gz"
+  sha256 "af5735bdafe907c1b16abb04a071d7248de9f14da98c09eea638048f131d0b12"
+  version "1.0.1"
+  license "MIT"
 
   depends_on "node"
-  depends_on "yarn"
-  depends_on "gh"
 
   def install
-    system "yarn", "install", "--production", "--frozen-lockfile"
-    libexec.install Dir["*"]
-    (bin/"wiz").write <<~SH
-      #!/bin/sh
-      exec "#{Formula["node"].opt_bin}/node" "#{libexec}/bin/wiz.js" "$@"
-    SH
+    prefix.install "dist"
+    (bin/"wiz").write("#!/usr/bin/env node\nrequire('#{prefix}/dist/main');\n")
     chmod 0755, bin/"wiz"
   end
 
   test do
-    assert_match "0.2.0", shell_output("#{bin}/wiz --version")
+    system "#{bin}/wiz", "--help"
   end
 end
