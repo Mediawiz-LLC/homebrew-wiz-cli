@@ -1,9 +1,9 @@
 class WizCli < Formula
   desc "Mediawiz unified CLI — setup, login, start, stop, encrypt, monitor"
   homepage "https://github.com/Mediawiz-LLC/rest-services-mono"
-  url "https://github.com/Mediawiz-LLC/homebrew-wiz-cli/releases/download/wiz-v1.0.3/wiz-1.0.3-macos.tar.gz"
-  sha256 "c928cbf34d14fc8dead425c942df6a7fb6a82cb5dcb963afc315929bafe4953f"
-  version "1.0.3"
+  url "https://github.com/Mediawiz-LLC/homebrew-wiz-cli/releases/download/wiz-v1.0.4/wiz-1.0.4-macos.tar.gz"
+  sha256 "8b3b545da5049a814582347cf72373ab29786135e8622d2051e3226c01ee8a88"
+  version "1.0.4"
   license "MIT"
 
   depends_on "node"
